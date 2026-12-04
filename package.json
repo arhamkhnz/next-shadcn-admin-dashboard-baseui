@@ -41,7 +41,7 @@
     "react-hook-form": "^7.92.0",
     "react-resizable-panels": "^4.27.0",
     "recharts": "^3.8.0",
-    "shadcn": "^4.24.0",
+    "shadcn": "^4.24.1",
     "shiki": "^4.6.0",
     "simple-icons": "^16.39.0",
     "temporal-polyfill": "^1.0.9",
