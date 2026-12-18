@@ -17,7 +17,7 @@
     "*.{js,ts,jsx,tsx}": ["biome check --write --no-errors-on-unmatched"]
   },
   "dependencies": {
-    "@base-ui/react": "^1.9.0",
+    "@base-ui/react": "^1.10.0",
     "@dnd-kit/abstract": "^0.5.4",
     "@dnd-kit/helpers": "^0.5.4",
     "@dnd-kit/react": "^0.5.4",
