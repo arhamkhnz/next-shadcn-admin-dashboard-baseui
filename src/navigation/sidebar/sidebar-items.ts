@@ -20,6 +20,7 @@ import {
   MessageSquare,
   Package,
   ReceiptText,
+  ScanBarcode,
   Server,
   ShoppingBag,
   SquareArrowUpRight,
@@ -141,6 +142,13 @@ export const sidebarItems: NavGroup[] = [
         title: "Crypto",
         url: "/dashboard/crypto",
         icon: Bitcoin,
+      },
+      {
+        id: "pos",
+        title: "POS",
+        url: "/dashboard/pos",
+        icon: ScanBarcode,
+        badge: "new",
       },
       {
         id: "hr",
