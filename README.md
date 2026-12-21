@@ -62,6 +62,7 @@ Most admin templates I found, free or paid, felt cluttered, outdated, or too rig
 - File Manager  
 - Patient Monitoring  
 - Crypto Dashboard  
+- POS Dashboard
 - HR Dashboard  
 - Products Page  
 - Profile  
@@ -78,7 +79,6 @@ Most admin templates I found, free or paid, felt cluttered, outdated, or too rig
 
 ### Planned
 - Healthcare Dashboard
-- POS Dashboard
 - Restaurant Dashboard
 - Hotel Dashboard
 
