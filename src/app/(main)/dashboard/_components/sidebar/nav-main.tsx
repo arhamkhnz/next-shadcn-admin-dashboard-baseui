@@ -180,15 +180,17 @@ function NavLinkItem({ item, isActive, showIconFallback }: NavLinkItemProps) {
     <SidebarMenuItem>
       <SidebarMenuButton
         render={
-          <Link
-            prefetch={false}
-            href={item.url}
-            target={item.newTab ? "_blank" : undefined}
-            rel={item.newTab ? "noreferrer" : undefined}
-          />
+          item.disabled ? undefined : (
+            <Link
+              prefetch={false}
+              href={item.url}
+              target={item.newTab ? "_blank" : undefined}
+              rel={item.newTab ? "noreferrer" : undefined}
+            />
+          )
         }
-        aria-disabled={item.disabled}
-        tooltip={item.title}
+        disabled={item.disabled}
+        tooltip={item.disabled ? undefined : item.title}
         isActive={isActive}
       >
         <NavLinkIcon item={item} showFallback={showIconFallback} />

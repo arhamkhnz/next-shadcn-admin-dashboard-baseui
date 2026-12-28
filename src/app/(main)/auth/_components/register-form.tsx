@@ -20,10 +20,10 @@ const formSchema = z
     path: ["confirmPassword"],
   });
 
-const onSubmit = (data: z.infer<typeof formSchema>) => {
+const onSubmit = () => {
   toast.add({
-    title: "Registration form submitted",
-    description: `Email: ${data.email}`,
+    title: "Sign-up demo complete.",
+    description: "You can explore the dashboard without creating an account.",
   });
 };
 

@@ -16,10 +16,10 @@ const formSchema = z.object({
   remember: z.boolean().optional(),
 });
 
-const onSubmit = (data: z.infer<typeof formSchema>) => {
+const onSubmit = () => {
   toast.add({
-    title: "Login form submitted",
-    description: `Email: ${data.email}`,
+    title: "Login demo complete.",
+    description: "You can explore the dashboard without signing in.",
   });
 };
 
