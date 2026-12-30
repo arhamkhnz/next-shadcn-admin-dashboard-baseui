@@ -19,6 +19,7 @@ import {
   Mail,
   MessageSquare,
   Package,
+  PersonRunning,
   ReceiptText,
   ScanBarcode,
   Server,
@@ -135,6 +136,13 @@ export const sidebarItems: NavGroup[] = [
         title: "Crypto",
         url: "/dashboard/crypto",
         icon: Bitcoin,
+      },
+      {
+        id: "health-fitness",
+        title: "Health & Fitness",
+        url: "/dashboard/health-fitness",
+        icon: PersonRunning,
+        badge: "new",
       },
       {
         id: "pos",
