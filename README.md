@@ -31,7 +31,7 @@ All four editions include the same screens. Choose the one that fits your team's
 
 ## Screens
 
-The preview and screen links use the shared Next.js + Radix UI demo. [Run this edition locally](#run-locally) and open **Code & editions** on any screen to view its Base UI source.
+The preview and screen links use the shared Next.js + Radix UI demo. [Run this edition locally](#run-locally) and select the **GitHub icon** on a screen to view its Base UI source.
 
 - [Overview](https://studio-admin.arhamkhnz.com/dashboard/default)
 - [CRM](https://studio-admin.arhamkhnz.com/dashboard/crm)

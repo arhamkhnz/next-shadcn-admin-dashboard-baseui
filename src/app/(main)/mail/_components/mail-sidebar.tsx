@@ -38,14 +38,31 @@ import { getInitials } from "@/lib/utils";
 import { accounts, type MailNavItem, mailNavigation } from "./data";
 
 export function MailSidebar() {
-  const { state } = useSidebar();
+  const { state, isMobile } = useSidebar();
   const isCollapsed = state === "collapsed";
   const [selectedAccount, setSelectedAccount] = React.useState(accounts[0]);
+
+  function renderNavItem(nav: MailNavItem) {
+    return (
+      <SidebarMenuItem key={nav.id}>
+        <SidebarMenuButton
+          className="[&_svg]:size-3.5"
+          size="sm"
+          isActive={nav.isActive}
+          tooltip={isMobile ? undefined : nav.title}
+        >
+          <nav.icon />
+          <span className="font-medium">{nav.title}</span>
+        </SidebarMenuButton>
+        {nav.label && <SidebarMenuBadge className="font-medium">{nav.label}</SidebarMenuBadge>}
+      </SidebarMenuItem>
+    );
+  }
 
   return (
     <Sidebar collapsible="icon" className="**:data-[sidebar=sidebar]:bg-background absolute inset-y-0 h-full">
       <SidebarHeader className="gap-3 py-3 pb-1">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2 group-data-[collapsible=icon]:flex-col">
           {isCollapsed ? (
             <DropdownMenu>
               <DropdownMenuTrigger
@@ -69,37 +86,44 @@ export function MailSidebar() {
               />
             </DropdownMenu>
           ) : (
-            <>
-              <ToggleGroup
-                value={[String(selectedAccount.id)]}
-                onValueChange={(value) => {
-                  const account = accounts.find((item) => item.id === Number(value[0]));
+            <ToggleGroup
+              value={[String(selectedAccount.id)]}
+              onValueChange={([value]) => {
+                const account = accounts.find((item) => item.id === Number(value));
 
-                  if (account) {
-                    setSelectedAccount(account);
-                  }
-                }}
-                spacing={2}
+                if (account) {
+                  setSelectedAccount(account);
+                }
+              }}
+              spacing={2}
+            >
+              {accounts.map((account) => (
+                <ToggleGroupItem
+                  key={account.id}
+                  className={accountTriggerClassName}
+                  value={String(account.id)}
+                  aria-label={`Select ${account.label}`}
+                >
+                  <AccountMarker account={account} />
+                </ToggleGroupItem>
+              ))}
+            </ToggleGroup>
+          )}
+
+          {/* On desktop, show the guide beside the accounts. Mobile uses the toolbar in MailInbox.
+              To remove the guide from Mail, delete ScreenGuide and its import from both files.
+              To disable all guides, set APP_CONFIG.showScreenGuide to false in src/config/app-config.ts. */}
+          {!isMobile && <ScreenGuide className="size-7 rounded-sm border-0" />}
+
+          {!isCollapsed && (
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                render={<Button variant="ghost" size="icon-sm" className="ml-auto" aria-label="Open account menu" />}
               >
-                {accounts.map((account) => (
-                  <ToggleGroupItem
-                    key={account.id}
-                    className={accountTriggerClassName}
-                    value={String(account.id)}
-                    aria-label={`Select ${account.label}`}
-                  >
-                    <AccountMarker account={account} />
-                  </ToggleGroupItem>
-                ))}
-              </ToggleGroup>
-
-              <DropdownMenu>
-                <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Open account menu" />}>
-                  <EllipsisVertical />
-                </DropdownMenuTrigger>
-                <AccountMenuContent selectedAccountId={selectedAccount.id} onSelectAccount={setSelectedAccount} />
-              </DropdownMenu>
-            </>
+                <EllipsisVertical />
+              </DropdownMenuTrigger>
+              <AccountMenuContent selectedAccountId={selectedAccount.id} onSelectAccount={setSelectedAccount} />
+            </DropdownMenu>
           )}
         </div>
 
@@ -126,26 +150,9 @@ export function MailSidebar() {
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
-        <SidebarMenu className="gap-1">
-          {/* To remove the guide from Mail, delete <ScreenGuide /> and its import.
-              To disable all guides, set APP_CONFIG.showScreenGuide to false in src/config/app-config.ts. */}
-          <ScreenGuide />
-          {mailNavigation.navFooter.map(renderNavItem)}
-        </SidebarMenu>
+        <SidebarMenu className="gap-1">{mailNavigation.navFooter.map(renderNavItem)}</SidebarMenu>
       </SidebarFooter>
     </Sidebar>
-  );
-}
-
-function renderNavItem(nav: MailNavItem) {
-  return (
-    <SidebarMenuItem key={nav.id}>
-      <SidebarMenuButton className="[&_svg]:size-3.5" size="sm" isActive={nav.isActive} tooltip={nav.title}>
-        <nav.icon />
-        <span className="font-medium">{nav.title}</span>
-      </SidebarMenuButton>
-      {nav.label && <SidebarMenuBadge className="font-medium">{nav.label}</SidebarMenuBadge>}
-    </SidebarMenuItem>
   );
 }
 

@@ -85,6 +85,7 @@ function hasSubItems(item: NavMainItem): item is NavMainParentItem {
 
 export function NavMain({ items }: NavMainProps) {
   const path = usePathname();
+  const { isMobile } = useSidebar();
 
   const isItemActive = (item: NavMainItem) => {
     if (hasSubItems(item)) {
@@ -108,18 +109,15 @@ export function NavMain({ items }: NavMainProps) {
         <SidebarGroupContent className="flex flex-col gap-2">
           <SidebarMenu>
             <SidebarMenuItem className="flex items-center gap-2">
+              {/* A hidden tooltip can open on focus and consume the first Escape in the mobile sidebar. */}
               <SidebarMenuButton
-                tooltip="Quick Create"
+                tooltip={isMobile ? undefined : "Quick Create"}
                 className="bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground active:bg-primary/90 active:text-primary-foreground min-w-8 duration-200 ease-linear"
               >
                 <PlusCircleIcon />
                 <span>Quick Create</span>
               </SidebarMenuButton>
-              <Button
-                size="icon"
-                className="h-9 w-9 shrink-0 group-data-[collapsible=icon]:opacity-0"
-                variant="outline"
-              >
+              <Button size="icon" className="size-9 shrink-0 group-data-[collapsible=icon]:opacity-0" variant="outline">
                 <MailIcon />
                 <span className="sr-only">Inbox</span>
               </Button>
@@ -176,6 +174,8 @@ function NavItem({ item, isItemActive, isSubItemActive, isSubmenuOpen }: NavItem
 }
 
 function NavLinkItem({ item, isActive, showIconFallback }: NavLinkItemProps) {
+  const { isMobile, setOpenMobile } = useSidebar();
+
   return (
     <SidebarMenuItem>
       <SidebarMenuButton
@@ -184,13 +184,14 @@ function NavLinkItem({ item, isActive, showIconFallback }: NavLinkItemProps) {
             <Link
               prefetch={false}
               href={item.url}
+              onNavigate={() => setOpenMobile(false)}
               target={item.newTab ? "_blank" : undefined}
               rel={item.newTab ? "noreferrer" : undefined}
             />
           )
         }
         disabled={item.disabled}
-        tooltip={item.disabled ? undefined : item.title}
+        tooltip={isMobile || item.disabled ? undefined : item.title}
         isActive={isActive}
       >
         <NavLinkIcon item={item} showFallback={showIconFallback} />
@@ -261,6 +262,7 @@ function NavDropdownItem({ item, isActive, isSubItemActive }: NavDropdownItemPro
 }
 
 function NavCollapsibleItem({ item, isActive, defaultOpen, isSubItemActive }: NavCollapsibleItemProps) {
+  const { setOpenMobile } = useSidebar();
   const Icon = item.icon;
 
   return (
@@ -269,9 +271,7 @@ function NavCollapsibleItem({ item, isActive, defaultOpen, isSubItemActive }: Na
       defaultOpen={defaultOpen}
       className="group/collapsible"
     >
-      <CollapsibleTrigger
-        render={<SidebarMenuButton tooltip={item.title} isActive={isActive} disabled={item.disabled} />}
-      >
+      <CollapsibleTrigger render={<SidebarMenuButton isActive={isActive} disabled={item.disabled} />}>
         {Icon && <Icon />}
         <span>{item.title}</span>
         <ChevronRight className="ml-auto transition-transform duration-200 group-data-panel-open/menu-button:rotate-90" />
@@ -290,6 +290,7 @@ function NavCollapsibleItem({ item, isActive, defaultOpen, isSubItemActive }: Na
                     <Link
                       prefetch={false}
                       href={subItem.url}
+                      onNavigate={() => setOpenMobile(false)}
                       target={subItem.newTab ? "_blank" : undefined}
                       rel={subItem.newTab ? "noreferrer" : undefined}
                     />

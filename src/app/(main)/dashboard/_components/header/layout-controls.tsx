@@ -1,6 +1,8 @@
 "use client";
 
-import { Settings } from "lucide-react";
+import type { CSSProperties } from "react";
+
+import { Ban, RotateCcw, Settings } from "lucide-react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
@@ -8,65 +10,54 @@ import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { type FontKey, fontOptions } from "@/lib/fonts/registry";
-import type { ContentLayout, NavbarStyle, SidebarCollapsible, SidebarVariant } from "@/lib/preferences/layout";
-import { THEME_PRESET_OPTIONS, type ThemeMode, type ThemePreset } from "@/lib/preferences/theme";
+import { fontOptions } from "@/lib/fonts/registry";
+import {
+  CONTENT_LAYOUT_OPTIONS,
+  NAVBAR_STYLE_OPTIONS,
+  SIDEBAR_COLLAPSIBLE_OPTIONS,
+  SIDEBAR_VARIANT_OPTIONS,
+} from "@/lib/preferences/layout";
+import { isPreferenceValue, type PreferenceKey } from "@/lib/preferences/preferences-config";
+import { THEME_MODE_OPTIONS, THEME_PRESET_OPTIONS, THEME_RADIUS_OPTIONS } from "@/lib/preferences/theme";
 import { usePreferencesStore } from "@/stores/preferences/preferences-provider";
 
+const themePresetItems = THEME_PRESET_OPTIONS.map(({ label, value, primary }) => ({
+  value,
+  label: (
+    <span className="flex items-center gap-1.5">
+      <span
+        aria-hidden
+        className="size-2.5 rounded-full bg-(--preset-light) dark:bg-(--preset-dark)"
+        style={{ "--preset-light": primary.light, "--preset-dark": primary.dark } as CSSProperties}
+      />
+      {label}
+    </span>
+  ),
+}));
+
+const fontItems = fontOptions.map(({ key, label }) => ({ value: key, label }));
+
 export function LayoutControls() {
-  const { values, resolvedThemeMode, setPreference, resetPreferences } = usePreferencesStore(
+  const { values, setPreference, resetPreferences } = usePreferencesStore(
     useShallow((state) => ({
       values: state.values,
-      resolvedThemeMode: state.resolvedThemeMode,
       setPreference: state.setPreference,
       resetPreferences: state.resetPreferences,
     })),
   );
 
-  const {
-    theme_mode: themeMode,
-    theme_preset: themePreset,
-    content_layout: contentLayout,
-    navbar_style: navbarStyle,
-    sidebar_variant: variant,
-    sidebar_collapsible: collapsible,
-    font,
-  } = values;
-
-  const themePresetItems = THEME_PRESET_OPTIONS.map((preset) => ({
-    value: preset.value,
-    label: (
-      <span className="flex items-center gap-1.5">
-        <span
-          className="size-2.5 rounded-full"
-          style={{
-            backgroundColor: (resolvedThemeMode ?? "light") === "dark" ? preset.primary.dark : preset.primary.light,
-          }}
-        />
-        {preset.label}
-      </span>
-    ),
-  }));
-  const fontItems = fontOptions.map((option) => ({
-    value: option.key,
-    label: option.label,
-  }));
-
-  const onThemePresetChange = (preset: ThemePreset) => {
-    setPreference("theme_preset", preset);
-  };
-
-  const onFontChange = (value: FontKey | "") => {
-    if (!value) return;
-    setPreference("font", value);
-  };
+  function updatePreference<K extends PreferenceKey>(key: K, value: unknown) {
+    if (isPreferenceValue(key, value)) {
+      setPreference(key, value);
+    }
+  }
 
   return (
     <Popover>
-      <PopoverTrigger render={<Button size="icon" />}>
+      <PopoverTrigger render={<Button size="icon" aria-label="Open preferences" />}>
         <Settings />
       </PopoverTrigger>
-      <PopoverContent align="end">
+      <PopoverContent align="end" className="max-h-(--available-height) overflow-y-auto">
         <div className="flex flex-col gap-5">
           <div className="space-y-1.5">
             <h4 className="text-sm leading-none font-medium">Preferences</h4>
@@ -77,29 +68,17 @@ export function LayoutControls() {
               <Label className="text-xs font-medium">Theme Preset</Label>
               <Select
                 items={themePresetItems}
-                value={themePreset}
-                onValueChange={(value) => {
-                  if (!value) return;
-                  void onThemePresetChange(value as ThemePreset);
-                }}
+                value={values.theme_preset}
+                onValueChange={(value) => updatePreference("theme_preset", value)}
               >
                 <SelectTrigger size="sm" className="w-full text-xs">
-                  <SelectValue className="items-center" placeholder="Preset" />
+                  <SelectValue placeholder="Preset" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
-                    {THEME_PRESET_OPTIONS.map((preset) => (
-                      <SelectItem key={preset.value} className="text-xs" value={preset.value}>
-                        <span className="flex items-center gap-2">
-                          <span
-                            className="size-2.5 rounded-full"
-                            style={{
-                              backgroundColor:
-                                resolvedThemeMode === "dark" ? preset.primary.dark : preset.primary.light,
-                            }}
-                          />
-                          {preset.label}
-                        </span>
+                    {themePresetItems.map(({ label, value }) => (
+                      <SelectItem key={value} value={value} className="text-xs">
+                        {label}
                       </SelectItem>
                     ))}
                   </SelectGroup>
@@ -111,20 +90,17 @@ export function LayoutControls() {
               <Label className="text-xs font-medium">Fonts</Label>
               <Select
                 items={fontItems}
-                value={font}
-                onValueChange={(value) => {
-                  if (!value) return;
-                  void onFontChange(value as FontKey);
-                }}
+                value={values.font}
+                onValueChange={(value) => updatePreference("font", value)}
               >
                 <SelectTrigger size="sm" className="w-full text-xs">
                   <SelectValue placeholder="Select font" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
-                    {fontOptions.map((font) => (
-                      <SelectItem key={font.key} className="text-xs" value={font.key}>
-                        {font.label}
+                    {fontItems.map(({ label, value }) => (
+                      <SelectItem key={value} value={value} className="text-xs">
+                        {label}
                       </SelectItem>
                     ))}
                   </SelectGroup>
@@ -132,114 +108,122 @@ export function LayoutControls() {
               </Select>
             </div>
 
-            <div className="space-y-1">
+            <div className="flex flex-col gap-1">
+              <div className="flex h-4 items-center justify-between">
+                <Label id="theme-radius-label" className="text-xs font-medium">
+                  Border Radius
+                </Label>
+                {values.theme_radius !== "default" && (
+                  <Button
+                    type="button"
+                    size="icon-xs"
+                    variant="ghost"
+                    aria-label="Reset border radius"
+                    title="Use preset radius"
+                    onClick={() => setPreference("theme_radius", "default")}
+                  >
+                    <RotateCcw aria-hidden />
+                  </Button>
+                )}
+              </div>
+              <ToggleGroup
+                aria-labelledby="theme-radius-label"
+                size="sm"
+                spacing={0}
+                variant="outline"
+                value={values.theme_radius === "default" ? [] : [values.theme_radius]}
+                onValueChange={([value]) => updatePreference("theme_radius", value)}
+              >
+                {THEME_RADIUS_OPTIONS.map(({ label, value }) => (
+                  <ToggleGroupItem key={value} value={value} aria-label={label}>
+                    {value === "none" ? <Ban aria-hidden /> : label}
+                  </ToggleGroupItem>
+                ))}
+              </ToggleGroup>
+            </div>
+
+            <div className="flex flex-col gap-1">
               <Label className="text-xs font-medium">Theme Mode</Label>
               <ToggleGroup
                 size="sm"
                 spacing={0}
                 variant="outline"
-                value={[themeMode]}
-                onValueChange={([mode]) => {
-                  if (!mode) return;
-                  setPreference("theme_mode", mode as ThemeMode);
-                }}
+                value={[values.theme_mode]}
+                onValueChange={([value]) => updatePreference("theme_mode", value)}
               >
-                <ToggleGroupItem value="light" aria-label="Toggle light">
-                  Light
-                </ToggleGroupItem>
-                <ToggleGroupItem value="dark" aria-label="Toggle dark">
-                  Dark
-                </ToggleGroupItem>
-                <ToggleGroupItem value="system" aria-label="Toggle system">
-                  System
-                </ToggleGroupItem>
+                {THEME_MODE_OPTIONS.map(({ label, value }) => (
+                  <ToggleGroupItem key={value} value={value} aria-label={`Toggle ${value}`}>
+                    {label}
+                  </ToggleGroupItem>
+                ))}
               </ToggleGroup>
             </div>
 
-            <div className="space-y-1">
+            <div className="flex flex-col gap-1">
               <Label className="text-xs font-medium">Page Layout</Label>
               <ToggleGroup
                 size="sm"
                 spacing={0}
                 variant="outline"
-                value={[contentLayout]}
-                onValueChange={([layout]) => {
-                  if (!layout) return;
-                  setPreference("content_layout", layout as ContentLayout);
-                }}
+                value={[values.content_layout]}
+                onValueChange={([value]) => updatePreference("content_layout", value)}
               >
-                <ToggleGroupItem value="centered" aria-label="Toggle centered">
-                  Centered
-                </ToggleGroupItem>
-                <ToggleGroupItem value="full-width" aria-label="Toggle full-width">
-                  Full Width
-                </ToggleGroupItem>
+                {CONTENT_LAYOUT_OPTIONS.map(({ label, value }) => (
+                  <ToggleGroupItem key={value} value={value} aria-label={`Toggle ${value}`}>
+                    {label}
+                  </ToggleGroupItem>
+                ))}
               </ToggleGroup>
             </div>
 
-            <div className="space-y-1">
+            <div className="flex flex-col gap-1">
               <Label className="text-xs font-medium">Navbar Behavior</Label>
               <ToggleGroup
                 size="sm"
                 spacing={0}
                 variant="outline"
-                value={[navbarStyle]}
-                onValueChange={([style]) => {
-                  if (!style) return;
-                  setPreference("navbar_style", style as NavbarStyle);
-                }}
+                value={[values.navbar_style]}
+                onValueChange={([value]) => updatePreference("navbar_style", value)}
               >
-                <ToggleGroupItem value="sticky" aria-label="Toggle sticky">
-                  Sticky
-                </ToggleGroupItem>
-                <ToggleGroupItem value="scroll" aria-label="Toggle scroll">
-                  Scroll
-                </ToggleGroupItem>
+                {NAVBAR_STYLE_OPTIONS.map(({ label, value }) => (
+                  <ToggleGroupItem key={value} value={value} aria-label={`Toggle ${value}`}>
+                    {label}
+                  </ToggleGroupItem>
+                ))}
               </ToggleGroup>
             </div>
 
-            <div className="space-y-1">
+            <div className="flex flex-col gap-1">
               <Label className="text-xs font-medium">Sidebar Style</Label>
               <ToggleGroup
                 size="sm"
                 spacing={0}
                 variant="outline"
-                value={[variant]}
-                onValueChange={([nextVariant]) => {
-                  if (!nextVariant) return;
-                  setPreference("sidebar_variant", nextVariant as SidebarVariant);
-                }}
+                value={[values.sidebar_variant]}
+                onValueChange={([value]) => updatePreference("sidebar_variant", value)}
               >
-                <ToggleGroupItem value="inset" aria-label="Toggle inset">
-                  Inset
-                </ToggleGroupItem>
-                <ToggleGroupItem value="sidebar" aria-label="Toggle sidebar">
-                  Sidebar
-                </ToggleGroupItem>
-                <ToggleGroupItem value="floating" aria-label="Toggle floating">
-                  Floating
-                </ToggleGroupItem>
+                {SIDEBAR_VARIANT_OPTIONS.map(({ label, value }) => (
+                  <ToggleGroupItem key={value} value={value} aria-label={`Toggle ${value}`}>
+                    {label}
+                  </ToggleGroupItem>
+                ))}
               </ToggleGroup>
             </div>
 
-            <div className="space-y-1">
+            <div className="flex flex-col gap-1">
               <Label className="text-xs font-medium">Sidebar Collapse Mode</Label>
               <ToggleGroup
                 size="sm"
                 spacing={0}
                 variant="outline"
-                value={[collapsible]}
-                onValueChange={([nextCollapsible]) => {
-                  if (!nextCollapsible) return;
-                  setPreference("sidebar_collapsible", nextCollapsible as SidebarCollapsible);
-                }}
+                value={[values.sidebar_collapsible]}
+                onValueChange={([value]) => updatePreference("sidebar_collapsible", value)}
               >
-                <ToggleGroupItem value="icon" aria-label="Toggle icon">
-                  Icon
-                </ToggleGroupItem>
-                <ToggleGroupItem value="offcanvas" aria-label="Toggle offcanvas">
-                  OffCanvas
-                </ToggleGroupItem>
+                {SIDEBAR_COLLAPSIBLE_OPTIONS.map(({ label, value }) => (
+                  <ToggleGroupItem key={value} value={value} aria-label={`Toggle ${value}`}>
+                    {label}
+                  </ToggleGroupItem>
+                ))}
               </ToggleGroup>
             </div>
 
