@@ -88,11 +88,7 @@ export function LayoutControls() {
 
             <div className="space-y-1">
               <Label className="text-xs font-medium">Fonts</Label>
-              <Select
-                items={fontItems}
-                value={values.font}
-                onValueChange={(value) => updatePreference("font", value)}
-              >
+              <Select items={fontItems} value={values.font} onValueChange={(value) => updatePreference("font", value)}>
                 <SelectTrigger size="sm" className="w-full text-xs">
                   <SelectValue placeholder="Select font" />
                 </SelectTrigger>
