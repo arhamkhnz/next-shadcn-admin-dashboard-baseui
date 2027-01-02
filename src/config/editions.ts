@@ -22,6 +22,12 @@ export const editions = [
     repository: "https://github.com/arhamkhnz/next-shadcn-admin-dashboard-aria",
   },
   {
+    id: "uisdk",
+    name: "UI SDK",
+    icon: "/ui-sdk.svg#logo",
+    repository: "https://github.com/arhamkhnz/next-shadcn-admin-dashboard-uisdk",
+  },
+  {
     id: "tanstack",
     name: "TanStack",
     icon: siTanstack,

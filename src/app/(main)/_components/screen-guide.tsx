@@ -123,7 +123,13 @@ export function ScreenGuide({ className, variant }: ScreenGuideProps) {
           {guide && <p className="text-muted-foreground px-1.5 pb-1 text-xs font-medium">Editions</p>}
           {editions.map(({ id, icon, name, repository }) => (
             <GuideLink key={id} href={repository}>
-              <SimpleIcon icon={icon} data-icon="inline-start" aria-hidden className="size-4 fill-current" />
+              {typeof icon === "string" ? (
+                <svg data-icon="inline-start" aria-hidden className="size-4 fill-current">
+                  <use href={icon} />
+                </svg>
+              ) : (
+                <SimpleIcon icon={icon} data-icon="inline-start" aria-hidden className="size-4 fill-current" />
+              )}
               {name}
             </GuideLink>
           ))}
