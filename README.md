@@ -1,4 +1,4 @@
-# Studio Admin — Next.js + Base UI
+# Studio Admin - Next.js + Base UI
 
 A free, open-source admin dashboard template with 29 ready-to-use screens, built with Next.js, TypeScript, Tailwind CSS, and shadcn/ui. Start with one screen or use them all.
 
