@@ -1,5 +1,4 @@
 import { Plus } from "lucide-react";
-import type { Metadata } from "next";
 
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -11,14 +10,6 @@ import { HiringPipeline } from "./_components/hiring-pipeline";
 import { KpiCards } from "./_components/kpi-cards";
 import { OvertimeOverview } from "./_components/overtime-overview";
 import { departments } from "./_data/data";
-
-export const metadata: Metadata = {
-  title: "HR Dashboard",
-  robots: {
-    index: false,
-    follow: true,
-  },
-};
 
 export default function Page() {
   return (

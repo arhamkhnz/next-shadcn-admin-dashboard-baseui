@@ -1,5 +1,4 @@
 import { Wallet } from "lucide-react";
-import type { Metadata } from "next";
 
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -11,14 +10,6 @@ import { MonthlyPnl } from "./_components/monthly-pnl";
 import { PortfolioHoldings } from "./_components/portfolio-holdings";
 import { PriceChart } from "./_components/price-chart";
 import { displayCurrencies } from "./_data/data";
-
-export const metadata: Metadata = {
-  title: "Crypto Dashboard",
-  robots: {
-    index: false,
-    follow: true,
-  },
-};
 
 export default function Page() {
   return (

@@ -1,12 +1,4 @@
-import type { Metadata } from "next";
-
 import { Register } from "./_components/register";
-
-export const metadata: Metadata = {
-  title: "Point of Sale Dashboard with shadcn/ui",
-  description: "Browse products, manage held orders, and preview retail checkout with card, cash, and split payments.",
-  alternates: { canonical: "/dashboard/pos" },
-};
 
 export default function Page() {
   return (
