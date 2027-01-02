@@ -4,13 +4,13 @@ A free, open-source admin dashboard template with 29 ready-to-use screens, built
 
 [![Open demo](./media/open-demo.svg)](https://studio-admin.arhamkhnz.com/dashboard/default)&ensp;[![Get started](./media/get-started.svg)](#getting-started)
 
-[![Studio Admin’s shared Radix UI demo in dark mode showing revenue, customer activity, and account growth](./media/default/default-dark.webp)](https://studio-admin.arhamkhnz.com/dashboard/default)
+[![Studio Admin in dark mode showing revenue, customer activity, and account growth](./media/default/default-dark.webp)](https://studio-admin.arhamkhnz.com/dashboard/default)
 
 Most admin templates I came across, free or paid, felt cluttered, outdated, or too rigid. I wanted something clean and minimal, with the flexibility to change themes, fonts, and layouts without touching the code. So I built Studio Admin.
 
 ## Features
 
-- 29 ready-to-use screens across four editions
+- 29 ready-to-use screens across five editions
 - Responsive layouts with light, dark, and system modes
 - 4 theme presets, 19 fonts, and 3 sidebar styles
 - Interactive charts, filterable tables, and forms
@@ -20,13 +20,14 @@ Most admin templates I came across, free or paid, felt cluttered, outdated, or t
 
 ## Editions
 
-All four editions include the same screens. Choose the one that fits your team's tech stack and project requirements.
+All five editions include the same screens. Choose the one that fits your team's tech stack and project requirements.
 
 | Framework | UI library | Repository |
 | --- | --- | --- |
 | Next.js | Radix UI | [View on GitHub ↗](https://github.com/arhamkhnz/next-shadcn-admin-dashboard) |
 | Next.js | Base UI | **Current repository** |
 | Next.js | React Aria | [View on GitHub ↗](https://github.com/arhamkhnz/next-shadcn-admin-dashboard-aria) |
+| Next.js | UI SDK | [View on GitHub ↗](https://github.com/arhamkhnz/next-shadcn-admin-dashboard-uisdk) |
 | TanStack Start | Base UI | [View on GitHub ↗](https://github.com/arhamkhnz/tanstack-shadcn-admin-dashboard) |
 
 ## Screens
